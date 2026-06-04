@@ -1,0 +1,39 @@
+# Richard Sulisthio
+
+> Software engineer specializing in Web3, frontend, and backend. Founder of Solder. Tsinghua-educated and trilingual (English, Bahasa Indonesia, Mandarin Chinese). Based in Jakarta, Indonesia.
+
+Richard builds web and blockchain software — the interfaces people click, the code that runs behind them, and smart contracts (Solidity). He has shipped products across web3, e-commerce, computer graphics, and gaming.
+
+## Now
+- Founder — Solder (Feb 2026–present): fast blockchain data services and infrastructure for apps and AI agents. https://solder.build
+- Core Member — Quantum3Labs (Jun 2025–present): Web3 and AI products for blockchain companies. https://quantum3labs.com
+- Developer Relations — Superteam Indonesia (Oct 2025–present): growing the developer community.
+
+## Experience
+- Software Engineer — MON Co. / Pixelmon (Oct 2023–Jun 2025): game logic and servers for a 400,000+ monthly-player card game; airdrop eligibility systems; NestJS.
+- Frontend Developer — GASPACK (Apr–Sep 2023): NFT launch platform; wallet login enabling 8,000+ users to mint tokens.
+- Web Platform Engineer — Tokopedia (Sep–Nov 2022): ad-tool features on Indonesia's largest shopping app; TypeScript migration, 80%+ test coverage.
+- Frontend Engineer — ACY Finance (Jul–Dec 2021): live markets price/trends page.
+- Research Assistant — Tsinghua University (Jul–Sep 2021): optimized a cardiac-scan algorithm for faster diagnosis.
+
+## Skills
+Next.js, React, TypeScript, NestJS, Node.js, Solidity, GraphQL, TailwindCSS, Python, Docker, Figma, smart contracts, frontend architecture.
+
+## Notable projects
+- Pact Network — insurance/reliability layer for paid APIs with automatic on-chain refunds. https://www.pactnetwork.io
+- Solder — fast blockchain data infrastructure. https://solder.build
+- Scaffold-Stark — open-source starter kit for building apps on Starknet. https://www.scaffoldstark.com
+- WalletX, Droppin Protocol, AniBrowse, and several game-jam games.
+
+## Education
+- Tsinghua University — B.Eng., Computer Software Engineering (2018–2022)
+
+## Awards
+- Mandiri Techsetter 2021 — 1st Place
+- Top 60 — Alibaba GET Challenge
+
+## Links
+- Website: https://rsulisthio.dev
+- GitHub: https://github.com/metalboyrick
+- LinkedIn: https://www.linkedin.com/in/richard-suli/
+- Email: rsulisthio@gmail.com

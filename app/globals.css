@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Funky-but-tasteful design tokens — Raspberry × Tangerine
+   (deliberately warm, NOT the purple/green crypto palette)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* brand */
+  --color-primary: #d11461;       /* raspberry — dark enough for white & on-cream text */
+  --color-primary-strong: #ff1e7a; /* hot pink — gradients, glows, 3D */
+  --color-primary-dark: #a50f4d;  /* hover */
+  --color-primary-light: #ff7ab0; /* dark-mode colored text (AA on near-black) */
+  --color-accent: #ff7a18;        /* tangerine — sparing accent */
+  --color-accent-dim: #c25600;    /* text-safe orange on light */
+
+  /* surfaces — light (warm cream, not grey) */
+  --color-bg: #f8f5f1;
+  --color-surface: #ffffff;
+  --color-fg: #181014;
+  --color-muted: #6e635c;
+
+  /* fonts (no monospace — characterful display + clean sans) */
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme (warm near-black) */
+.dark {
+  --color-primary-light: #ff7ab0;
+  --color-accent-dim: #ff9a4d;
+  --color-bg: #130f12;
+  --color-surface: #1d171b;
+  --color-fg: #f6efea;
+  --color-muted: #9c928b;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative; /* positioning context for the continuous page background */
+  overflow-x: hidden;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* film grain for the hero */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Glassmorphism — frosted translucent surfaces for cards & badges
+   ───────────────────────────────────────────────────────────── */
+.glass {
+  background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--color-fg) 9%, transparent);
+  box-shadow: 0 8px 32px -12px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+.glass-badge {
+  background: color-mix(in srgb, var(--color-surface) 42%, transparent);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--color-fg) 12%, transparent);
+}
+
+/* Gradient text helper (logo / accents) */
+.text-gradient {
+  background-image: linear-gradient(115deg, var(--color-primary-strong), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Portrait — clean circular avatar, duotone-tinted to the theme
+   (the circle comes from the container's rounded-full + overflow)
+   ───────────────────────────────────────────────────────────── */
+.portrait {
+  position: relative;
+  isolation: isolate;
+}
+.portrait img {
+  filter: grayscale(0.8) contrast(1.05) brightness(1.04);
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, var(--color-primary-strong), var(--color-accent));
+  mix-blend-mode: color;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MANDATORY motion guardrail — global reduced-motion kill-switch
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
